@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>📌 실시간 테마 포스트잇</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body {
+        margin: 0; padding: 0;
+        font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #fef9c3;
+        color: #1f2937;
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+    .postit-wrap {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 10px 12px 14px;
+        background: linear-gradient(180deg, #fef08a 0%, #fef9c3 14%, #fefce8 100%);
+        border-top: 4px solid #eab308;
+    }
+    .header {
+        display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 1px dashed #ca8a04;
+        padding-bottom: 6px; margin-bottom: 8px;
+    }
+    .header-title { font-weight: 800; font-size: 14px; color: #854d0e; }
+    .header-time { font-size: 11px; color: #713f12; background: rgba(255,255,255,0.6); padding: 2px 6px; border-radius: 4px; }
+    .idx-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .idx-pill {
+        flex: 1; text-align: center; font-size: 11.5px; font-weight: 700;
+        padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.75);
+        border: 1px solid rgba(0,0,0,0.06);
+    }
+    .idx-pill.up { color: #dc2626; }
+    .idx-pill.down { color: #2563eb; }
+    .idx-pill.flat { color: #374151; }
+
+    .sec-title {
+        font-size: 12px; font-weight: 800; color: #713f12;
+        margin: 10px 0 5px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .theme-item {
+        background: rgba(255, 255, 255, 0.85);
+        border-left: 3px solid #f59e0b;
+        border-radius: 6px;
+        padding: 7px 9px;
+        margin-bottom: 6px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .theme-top { display: flex; justify-content: space-between; align-items: center; }
+    .theme-title { font-weight: 800; font-size: 13px; color: #111827; }
+    .theme-val { font-weight: 700; font-size: 12px; color: #b45309; }
+    .theme-sup { font-size: 11px; color: #4b5563; margin: 2px 0 4px; }
+    .pos { color: #dc2626; font-weight: 700; }
+    .neg { color: #2563eb; font-weight: 700; }
+    .theme-stocks { display: flex; flex-wrap: wrap; gap: 4px; }
+    .stk-chip {
+        background: #fef3c7; color: #78350f;
+        padding: 1px 6px; border-radius: 4px; font-size: 11px;
+    }
+    .box-list {
+        list-style: none; margin: 0; padding: 6px 9px;
+        background: rgba(255, 255, 255, 0.82);
+        border-radius: 6px;
+    }
+    .box-list li {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 3px 0; border-bottom: 1px dotted #e5e7eb; font-size: 12px;
+    }
+    .box-list li:last-child { border-bottom: none; }
+    .ld-name { font-weight: 700; color: #1f2937; }
+    .ld-meta { font-size: 11px; color: #4b5563; }
+    .ld-meta b { color: #dc2626; }
+
+    .news-list {
+        list-style: none; margin: 0; padding: 6px 9px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 6px;
+    }
+    .news-list li {
+        padding: 4px 0;
+        border-bottom: 1px dotted #e5e7eb;
+        font-size: 11.5px;
+        line-height: 1.35;
+    }
+    .news-list li:last-child { border-bottom: none; }
+    .news-list a {
+        display: block;
+        text-decoration: none;
+        color: #1e3a8a;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .news-list a:hover {
+        text-decoration: underline;
+        color: #dc2626;
+    }
+    .muted { color: #9ca3af; font-size: 11px; }
+    .empty-msg { color: #6b7280; font-size: 12px; padding: 8px; text-align: center; background: rgba(255,255,255,0.6); border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="postit-wrap">
+    <div class="header">
+        <span class="header-title">📌 실시간 강세 테마 & 주도주</span>
+        <span class="header-time">09:23 갱신</span>
+    </div>
+
+    <div class="idx-row">
+        <span class="idx-pill up">KOSPI 5,068.03 (+3.10%)</span>
+        <span class="idx-pill up">KOSDAQ 716.59 (+1.07%)</span>
+    </div>
+
+    <div class="sec-title">🔥 수급 강세 테마 TOP 4</div>
+    
+                <div class="theme-item">
+                    <div class="theme-top">
+                        <span class="theme-title">1. 로봇</span>
+                        <span class="theme-val">6,136억</span>
+                    </div>
+                    <div class="theme-sup">
+                        기관 <span class="">+0억</span> · 외인 <span class="neg">-222억</span>
+                    </div>
+                    <div class="theme-stocks"><span class='stk-chip'>레인보우로보틱스 <b>1,834억</b></span> <span class='stk-chip'>삼현 <b>1,383억</b></span> <span class='stk-chip'>로보티즈 <b>1,174억</b></span></div>
+                </div>
+                
+                <div class="theme-item">
+                    <div class="theme-top">
+                        <span class="theme-title">2. IT(PCB)</span>
+                        <span class="theme-val">5,689억</span>
+                    </div>
+                    <div class="theme-sup">
+                        기관 <span class="">+0억</span> · 외인 <span class="neg">-270억</span>
+                    </div>
+                    <div class="theme-stocks"><span class='stk-chip'>삼성전기 <b>4,042억</b></span> <span class='stk-chip'>심텍 <b>706억</b></span> <span class='stk-chip'>코리아써키트 <b>532억</b></span></div>
+                </div>
+                
+                <div class="theme-item">
+                    <div class="theme-top">
+                        <span class="theme-title">3. 반도체(전공정)</span>
+                        <span class="theme-val">1,644억</span>
+                    </div>
+                    <div class="theme-sup">
+                        기관 <span class="">+0억</span> · 외인 <span class="neg">-50억</span>
+                    </div>
+                    <div class="theme-stocks"><span class='stk-chip'>주성엔지니어링 <b>1,102억</b></span> <span class='stk-chip'>원익홀딩스 <b>541억</b></span></div>
+                </div>
+                
+                <div class="theme-item">
+                    <div class="theme-top">
+                        <span class="theme-title">4. IT(SI)</span>
+                        <span class="theme-val">1,308억</span>
+                    </div>
+                    <div class="theme-sup">
+                        기관 <span class="">+0억</span> · 외인 <span class="neg">-36억</span>
+                    </div>
+                    <div class="theme-stocks"><span class='stk-chip'>SK스퀘어 <b>1,307억</b></span></div>
+                </div>
+                
+
+    <div class="sec-title">🏆 실시간 주도주 스코어 TOP 5</div>
+    <ul class="box-list">
+        
+                <li>
+                    <span class="ld-name">SK하이닉스</span>
+                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/프로그램)</span>
+                </li>
+                
+                <li>
+                    <span class="ld-name">삼성전자</span>
+                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/프로그램)</span>
+                </li>
+                
+                <li>
+                    <span class="ld-name">라온시큐어</span>
+                    <span class="ld-meta"><b>5점</b> (거래대금/조회순위/외국인)</span>
+                </li>
+                
+                <li>
+                    <span class="ld-name">삼성전기</span>
+                    <span class="ld-meta"><b>5점</b> (거래대금/조회순위/프로그램)</span>
+                </li>
+                
+                <li>
+                    <span class="ld-name">가온전선</span>
+                    <span class="ld-meta"><b>5점</b> (거래대금/조회순위/프로그램)</span>
+                </li>
+                
+    </ul>
+
+    <div class="sec-title">📰 특징주 속보 <span style="font-size:10px;font-weight:normal;color:#92400e;">(클릭 시 기사 이동)</span></div>
+    <ul class="news-list">
+        <li><a href='https://n.news.naver.com/mnews/article/022/0004179142?sid=100' target='_blank' rel='noopener noreferrer' onclick="return openArticle(event, 'https://n.news.naver.com/mnews/article/022/0004179142?sid=100');" title='[속보] 李대통령 지지율 3주 만에 하락해 36.3%…민주당 31.8%·국힘 42.6%'>🔗 [속보] 李대통령 지지율 3주 만에 하락해 36.3%…민주당 31.8%·국힘 42.6%</a></li><li><a href='https://n.news.naver.com/mnews/article/656/0000193908?sid=100' target='_blank' rel='noopener noreferrer' onclick="return openArticle(event, 'https://n.news.naver.com/mnews/article/656/0000193908?sid=100');" title='[속보] 이 대통령 지지율 소폭 내린 36.3％… 민주, 4년 10개월 만에 최...'>🔗 [속보] 이 대통령 지지율 소폭 내린 36.3％… 민주, 4년 10개월 만에 최...</a></li><li><a href='https://n.news.naver.com/mnews/article/018/0006417331?sid=101' target='_blank' rel='noopener noreferrer' onclick="return openArticle(event, 'https://n.news.naver.com/mnews/article/018/0006417331?sid=101');" title='[속보]증안펀드 확대 기대에 코스피 1.98%·코스닥 1.82%↑'>🔗 [속보]증안펀드 확대 기대에 코스피 1.98%·코스닥 1.82%↑</a></li><li><a href='https://n.news.naver.com/mnews/article/023/0004012471?sid=101' target='_blank' rel='noopener noreferrer' onclick="return openArticle(event, 'https://n.news.naver.com/mnews/article/023/0004012471?sid=101');" title='[속보] 코스피, 증안펀드 가동 기대감에 3%대 강세'>🔗 [속보] 코스피, 증안펀드 가동 기대감에 3%대 강세</a></li>
+    </ul>
+</div>
+
+<script>
+    function openArticle(e, url) {
+        if (window.pywebview && window.pywebview.api && window.pywebview.api.open_url) {
+            e.preventDefault();
+            window.pywebview.api.open_url(url);
+            return false;
+        }
+        return true;
+    }
+
+    function syncHeight() {
+        try {
+            if (window.pywebview && window.pywebview.api && window.pywebview.api.resize_height) {
+                const wrap = document.querySelector('.postit-wrap');
+                if (wrap) {
+                    window.pywebview.api.resize_height(wrap.scrollHeight);
+                }
+            }
+        } catch (err) {}
+    }
+
+    window.addEventListener('pywebviewready', function() {
+        setTimeout(syncHeight, 200);
+    });
+
+    // 50초마다 안전하게 화면 갱신
+    setTimeout(function() {
+        window.location.reload();
+    }, 50000);
+</script>
+</body>
+</html>
