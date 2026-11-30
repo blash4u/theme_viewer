@@ -3,258 +3,40 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>📌 실시간 테마 포스트잇</title>
+<title>📌 실시간 테마 포스트잇 (장 마감)</title>
 <style>
-    * { box-sizing: border-box; }
-    html, body {
+    body {
         margin: 0; padding: 0;
-        font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-        background-color: #f3f4f6;
-        color: #1f2937;
-        font-size: 12.5px;
-        line-height: 1.4;
-        display: flex;
-        justify-content: center;
-    }
-    /* 팝업/앱 창일 때는 배경 전체를 포스트잇 노란색으로 채움 */
-    @media (max-width: 450px) {
-        html, body { background-color: #fef9c3; display: block; }
+        font-family: 'Malgun Gothic', -apple-system, sans-serif;
+        background: #fef9c3; color: #333;
+        display: flex; justify-content: center;
     }
     .postit-wrap {
-        width: 100%;
-        max-width: 370px;
-        padding: 10px 12px 14px;
-        background: linear-gradient(180deg, #fef08a 0%, #fef9c3 12%, #fefce8 100%);
-        border-top: 4px solid #eab308;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-        min-height: 100vh;
+        width: 100%; max-width: 370px;
+        padding: 24px 16px; text-align: center;
     }
-    .header {
-        display: flex; justify-content: space-between; align-items: center;
-        border-bottom: 1px dashed #ca8a04;
-        padding-bottom: 6px; margin-bottom: 8px;
-    }
-    .header-title { font-weight: 800; font-size: 13.5px; color: #854d0e; }
-    .header-right { display: flex; align-items: center; gap: 4px; }
-    .header-time { font-size: 10.5px; color: #713f12; background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-    .popup-btn {
-        background: #ca8a04; color: #fff; border: none; border-radius: 4px;
-        padding: 2px 6px; font-size: 10.5px; font-weight: bold; cursor: pointer;
-    }
-    .popup-btn:hover { background: #a16207; }
-
-    .idx-row { display: flex; gap: 6px; margin-bottom: 9px; }
-    .idx-card {
-        flex: 1; text-align: center; padding: 5px 4px; border-radius: 6px;
-        background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.06);
-    }
-    .idx-top { font-size: 10.5px; font-weight: 700; color: #6b7280; }
-    .idx-num { font-size: 12px; font-weight: 800; margin-top: 1px; }
-    .idx-rt { font-size: 11px; }
-    .idx-card.up .idx-num { color: #dc2626; }
-    .idx-card.down .idx-num { color: #2563eb; }
-    .idx-card.flat .idx-num { color: #374151; }
-
-    .sec-title {
-        font-size: 12px; font-weight: 800; color: #713f12;
-        margin: 9px 0 5px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .theme-item {
-        background: rgba(255, 255, 255, 0.88);
-        border-left: 3px solid #f59e0b;
-        border-radius: 6px;
-        padding: 7px 9px;
-        margin-bottom: 6px;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    }
-    .theme-top { display: flex; justify-content: space-between; align-items: center; }
-    .theme-title { font-weight: 800; font-size: 13px; color: #111827; }
-    .theme-val { font-weight: 700; font-size: 12px; color: #b45309; }
-    .theme-sup { font-size: 11px; color: #4b5563; margin: 2px 0 4px; }
-    .pos { color: #dc2626; font-weight: 700; }
-    .neg { color: #2563eb; font-weight: 700; }
-    .theme-stocks { display: flex; flex-wrap: wrap; gap: 4px; }
-    .stk-chip {
-        background: #fef3c7; color: #78350f;
-        padding: 1px 6px; border-radius: 4px; font-size: 11px;
-    }
-    .box-list {
-        list-style: none; margin: 0; padding: 6px 9px;
-        background: rgba(255, 255, 255, 0.85);
-        border-radius: 6px;
-    }
-    .box-list li {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 3px 0; border-bottom: 1px dotted #e5e7eb; font-size: 12px;
-    }
-    .box-list li:last-child { border-bottom: none; }
-    .ld-name { font-weight: 700; color: #1f2937; }
-    .ld-meta { font-size: 11px; color: #4b5563; }
-    .ld-meta b { color: #dc2626; }
-
-    .news-list {
-        list-style: none; margin: 0; padding: 6px 9px;
-        background: rgba(255, 255, 255, 0.88);
-        border-radius: 6px;
-    }
-    .news-list li {
-        padding: 4px 0;
-        border-bottom: 1px dotted #e5e7eb;
-        font-size: 11.5px;
-        line-height: 1.35;
-    }
-    .news-list li:last-child { border-bottom: none; }
-    .news-list a {
-        display: block; text-decoration: none; color: #1e3a8a; font-weight: 500;
-    }
-    .news-list a:hover { text-decoration: underline; color: #dc2626; }
-    .muted { color: #9ca3af; font-size: 11px; }
-    .empty-msg { color: #6b7280; font-size: 12px; padding: 8px; text-align: center; background: rgba(255,255,255,0.6); border-radius: 6px; }
+    .badge { background: #fbc02d; color: #222; font-weight: bold; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+    h3 { margin: 12px 0 6px; font-size: 16px; }
+    p { margin: 4px 0; font-size: 13px; color: #555; }
 </style>
 </head>
 <body>
 <div class="postit-wrap" id="postit-root">
-    <div class="header">
-        <span class="header-title">📌 실시간 테마 포스트잇</span>
-        <div class="header-right">
-            <span class="header-time">15:28</span>
-            <button class="popup-btn" id="popupBtn" onclick="openMiniPopup()" title="예쁜 포스트잇 팝업창으로 분리">미니창</button>
-        </div>
-    </div>
-
-    <div class="idx-row">
-        
-            <div class="idx-card up">
-                <div class="idx-top">KOSPI</div>
-                <div class="idx-num">5,155.03 <span class="idx-rt">(+4.87%)</span></div>
-            </div>
-        
-            <div class="idx-card up">
-                <div class="idx-top">KOSDAQ</div>
-                <div class="idx-num">734.97 <span class="idx-rt">(+3.66%)</span></div>
-            </div>
-    </div>
-
-    <div class="sec-title">🔥 수급 강세 테마 TOP 4</div>
-    
-                <div class="theme-item">
-                    <div class="theme-top">
-                        <span class="theme-title">1. IT(PCB)</span>
-                        <span class="theme-val">20,872억</span>
-                    </div>
-                    <div class="theme-sup">
-                        기관 <span class="pos">+274억</span> · 외인 <span class="pos">+300억</span>
-                    </div>
-                    <div class="theme-stocks"><span class='stk-chip'>삼성전기 <b>14,665억</b></span> <span class='stk-chip'>심텍 <b>2,004억</b></span> <span class='stk-chip'>이수페타시스 <b>1,439억</b></span></div>
-                </div>
-                
-                <div class="theme-item">
-                    <div class="theme-top">
-                        <span class="theme-title">2. 로봇</span>
-                        <span class="theme-val">15,936억</span>
-                    </div>
-                    <div class="theme-sup">
-                        기관 <span class="neg">-81억</span> · 외인 <span class="neg">-215억</span>
-                    </div>
-                    <div class="theme-stocks"><span class='stk-chip'>레인보우로보틱스 <b>4,749억</b></span> <span class='stk-chip'>삼현 <b>4,096억</b></span> <span class='stk-chip'>로보티즈 <b>3,168억</b></span></div>
-                </div>
-                
-                <div class="theme-item">
-                    <div class="theme-top">
-                        <span class="theme-title">3. IT(SI)</span>
-                        <span class="theme-val">7,305억</span>
-                    </div>
-                    <div class="theme-sup">
-                        기관 <span class="pos">+253억</span> · 외인 <span class="pos">+115억</span>
-                    </div>
-                    <div class="theme-stocks"><span class='stk-chip'>SK스퀘어 <b>6,177억</b></span> <span class='stk-chip'>SK <b>1,127억</b></span></div>
-                </div>
-                
-                <div class="theme-item">
-                    <div class="theme-top">
-                        <span class="theme-title">4. 정보보안</span>
-                        <span class="theme-val">6,644억</span>
-                    </div>
-                    <div class="theme-sup">
-                        기관 <span class="pos">+84억</span> · 외인 <span class="neg">-14억</span>
-                    </div>
-                    <div class="theme-stocks"><span class='stk-chip'>지니언스 <b>2,349억</b></span> <span class='stk-chip'>엑스게이트 <b>2,143억</b></span> <span class='stk-chip'>라온시큐어 <b>899억</b></span></div>
-                </div>
-                
-
-    <div class="sec-title">🏆 실시간 주도주 스코어 TOP 5</div>
-    <ul class="box-list">
-        
-                <li>
-                    <span class="ld-name">SK하이닉스</span>
-                    <span class="ld-meta"><b>7점</b> (거래대금/조회순위/외국인)</span>
-                </li>
-                
-                <li>
-                    <span class="ld-name">엑스게이트</span>
-                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/외국인)</span>
-                </li>
-                
-                <li>
-                    <span class="ld-name">이수페타시스</span>
-                    <span class="ld-meta"><b>6점</b> (거래대금/외국인/기관)</span>
-                </li>
-                
-                <li>
-                    <span class="ld-name">원익홀딩스</span>
-                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/외국인)</span>
-                </li>
-                
-                <li>
-                    <span class="ld-name">삼성전기</span>
-                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/기관)</span>
-                </li>
-                
-    </ul>
-
-    <div class="sec-title">📰 특징주 속보 <span style="font-size:10px;font-weight:normal;color:#92400e;">(클릭 시 기사 이동)</span></div>
-    <ul class="news-list">
-        <li><a href='https://news.einfomax.co.kr/news/articleView.html?idxno=4447216' target='_blank' rel='noopener noreferrer' title='[외환] 낙폭 줄이며 월말 네고 주시…1,330원대 중후반'>🔗 [외환] 낙폭 줄이며 월말 네고 주시…1,330원대 중후반</a></li><li><a href='https://news.einfomax.co.kr/news/articleView.html?idxno=4447215' target='_blank' rel='noopener noreferrer' title='日 증시, 美 강세장 훈풍에 1%대 상승'>🔗 日 증시, 美 강세장 훈풍에 1%대 상승</a></li><li><a href='https://www.cbci.co.kr/news/articleView.html?idxno=631876' target='_blank' rel='noopener noreferrer' title='[속보] 슈피겐코리아, 주당 2주 배정 무상증자 결정…주권매매거래 일시...'>🔗 [속보] 슈피겐코리아, 주당 2주 배정 무상증자 결정…주권매매거래 일시...</a></li><li><a href='https://n.news.naver.com/mnews/article/422/0000931223?sid=101' target='_blank' rel='noopener noreferrer' title='[속보] 증안펀드 출자기관, 오늘부터 자금납입 신속 개시'>🔗 [속보] 증안펀드 출자기관, 오늘부터 자금납입 신속 개시</a></li>
-    </ul>
+    <span class="badge">⏸ 시장 운영 시간 외</span>
+    <h3>실시간 테마 포스트잇</h3>
+    <p>기준: 2026-12-01 08:46</p>
+    <p>다음 개장: <b>12/01 09:00</b></p>
 </div>
-
 <script>
-    // 이미 작은 팝업창으로 열려있으면 '미니창' 버튼 숨김
-    function checkPopupMode() {
-        const btn = document.getElementById('popupBtn');
-        if (btn && window.innerWidth <= 420) {
-            btn.style.display = 'none';
-        }
-    }
-    checkPopupMode();
-
-    // 일반 브라우저에서 눌렀을 때 딱 맞는 포스트잇 팝업창(375x680)으로 분리
-    function openMiniPopup() {
-        const left = window.screen.availWidth - 395;
-        window.open(
-            window.location.href,
-            'BlashPostitPopup',
-            'width=375,height=680,left=' + left + ',top=40,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes'
-        );
-    }
-
-    // 프리징 없는 비동기(fetch) 데이터 갱신 (50초 주기)
     setInterval(function() {
-        const url = window.location.href.split('?')[0] + '?t=' + Date.now();
-        fetch(url)
-            .then(function(res) { return res.text(); })
-            .then(function(htmlText) {
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(htmlText, 'text/html');
-                const newRoot = doc.getElementById('postit-root');
-                const curRoot = document.getElementById('postit-root');
-                if (newRoot && curRoot) {
-                    curRoot.innerHTML = newRoot.innerHTML;
-                    checkPopupMode();
-                }
-            })
-            .catch(function() {});
-    }, 50000);
+        fetch(window.location.href + '?t=' + Date.now())
+            .then(r => r.text())
+            .then(html => {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const nextRoot = doc.getElementById('postit-root');
+                if (nextRoot) document.getElementById('postit-root').innerHTML = nextRoot.innerHTML;
+            }).catch(() => {});
+    }, 60000);
 </script>
 </body>
 </html>
