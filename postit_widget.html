@@ -118,7 +118,7 @@
     <div class="header">
         <span class="header-title">📌 실시간 테마 포스트잇</span>
         <div class="header-right">
-            <span class="header-time">12-11 15:29</span>
+            <span class="header-time">12-11 15:29 (장마감)</span>
             <button class="popup-btn" id="popupBtn" onclick="openMiniPopup()" title="380px 세로 자동 리사이징 팝업창으로 열기">미니창</button>
         </div>
     </div>
@@ -247,7 +247,7 @@
     setTimeout(function() {
         const baseUrl = window.location.href.split('?')[0];
         window.location.replace(baseUrl + '?t=' + new Date().getTime());
-    }, 50 * 1000);
+    }, 300 * 1000);
 
     function openMiniPopup() {
         const wrap = document.getElementById('postit-root');
