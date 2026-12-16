@@ -118,7 +118,7 @@
     <div class="header">
         <span class="header-title">📌 실시간 테마 포스트잇</span>
         <div class="header-right">
-            <span class="header-time">12-16 15:30 (장마감)</span>
+            <span class="header-time">12-16 09:00</span>
             <button class="popup-btn" id="popupBtn" onclick="openMiniPopup()" title="380px 세로 자동 리사이징 팝업창으로 열기">미니창</button>
         </div>
     </div>
@@ -152,45 +152,29 @@
                 <div class="theme-item">
                     <div class="theme-top">
                         <span class="theme-title">2. 기타 (테마 누락)</span>
-                        <span class="theme-val">707억</span>
+                        <span class="theme-val">713억</span>
                     </div>
                     <div class="theme-sup">
                         기관 <span class="">+0억</span> · 외인 <span class="">+0억</span>
                     </div>
-                    <div class="theme-stocks"><span class='stk-chip'>쿠콘 <b>707억</b></span></div>
+                    <div class="theme-stocks"><span class='stk-chip'>쿠콘 <b>712억</b></span></div>
                 </div>
                 
                 <div class="theme-item">
                     <div class="theme-top">
-                        <span class="theme-title">3. 스마트폰_삼성전자관련주</span>
-                        <span class="theme-val">548억</span>
+                        <span class="theme-title">3. 게임_온라인</span>
+                        <span class="theme-val">323억</span>
                     </div>
                     <div class="theme-sup">
                         기관 <span class="">+0억</span> · 외인 <span class="">+0억</span>
                     </div>
-                    <div class="theme-stocks"><span class='stk-chip'>삼성전기 <b>548억</b></span></div>
-                </div>
-                
-                <div class="theme-item">
-                    <div class="theme-top">
-                        <span class="theme-title">4. IT(SI)</span>
-                        <span class="theme-val">536억</span>
-                    </div>
-                    <div class="theme-sup">
-                        기관 <span class="">+0억</span> · 외인 <span class="">+0억</span>
-                    </div>
-                    <div class="theme-stocks"><span class='stk-chip'>카카오페이 <b>536억</b></span></div>
+                    <div class="theme-stocks"><span class='stk-chip'>위메이드맥스 <b>322억</b></span></div>
                 </div>
                 
 
     <div class="sec-title">🏆 실시간 주도주 스코어 TOP 5</div>
     <ul class="box-list">
         
-                <li>
-                    <span class="ld-name">삼성전자</span>
-                    <span class="ld-meta"><b>6점</b> (거래대금/조회순위/프로그램)</span>
-                </li>
-                
                 <li>
                     <span class="ld-name">SK하이닉스</span>
                     <span class="ld-meta"><b>6점</b> (거래대금/조회순위/프로그램)</span>
@@ -207,7 +191,12 @@
                 </li>
                 
                 <li>
-                    <span class="ld-name">셀트리온</span>
+                    <span class="ld-name">코리아써키트</span>
+                    <span class="ld-meta"><b>5점</b> (거래대금/프로그램/거래량)</span>
+                </li>
+                
+                <li>
+                    <span class="ld-name">우리금융지주</span>
                     <span class="ld-meta"><b>5점</b> (거래대금/프로그램/거래량)</span>
                 </li>
                 
@@ -247,7 +236,7 @@
     setTimeout(function() {
         const baseUrl = window.location.href.split('?')[0];
         window.location.replace(baseUrl + '?t=' + new Date().getTime());
-    }, 300 * 1000);
+    }, 50 * 1000);
 
     function openMiniPopup() {
         const wrap = document.getElementById('postit-root');
