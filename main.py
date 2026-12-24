@@ -1628,7 +1628,7 @@ def visualize_treemap(category_results, supply_data, index_data, news_data, supp
     .treemap-title {{ text-align: center; font-size: 16px; font-weight: 600; color: #555; background-color: #e9ecef; padding: 10px; border-radius: 5px; margin-bottom: 10px; flex-shrink: 0; height: auto; box-sizing: border-box; }}
 </style></head>
 <body>
-    <div class="main-header-bar">{leader_popup_html}<h2>[{date_str}] 장중 테마 수급 현황({time_only_str} 기준)</h2></div>
+    <div class="main-header-bar">{leader_popup_html}<h2>[{date_str}] 장중 테마 수급 현황({time_only_str} 기준)</h2><a href="postit_widget.html" target="_blank" style="margin-left:auto;background:#f9a825;color:#333;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:8px;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,0.15);">📌 포스트잇 열기</a></div>
     <div class="header-container">
         <div class="news-box-wrapper">{news_html}</div>
         <div class="charts-area-wrapper">
